@@ -1,0 +1,23 @@
+{
+  "name": "crawl82-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "npm run generate && npm run validate && npm test && npm run build",
+    "sync:agent-setup": "node scripts/sync-agent-setup.mjs",
+    "smoke": "node scripts/live-smoke.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}

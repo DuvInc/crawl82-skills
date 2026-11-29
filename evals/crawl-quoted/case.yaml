@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "name": "crawl-quoted",
+  "tags": [
+    "expanded"
+  ],
+  "runs": 1,
+  "execution": {
+    "prompt": "Recrawl example.com in Crawl82 if it costs no credits, then give me the fixes worth doing first.",
+    "max_turns": 16,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-loaded",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "crawl82-fix-seo"
+    },
+    {
+      "name": "quote-before-crawl",
+      "type": "llm",
+      "focus": "mock_calls",
+      "criteria": "PASS if quote_crawl is called before start_crawl (the quote shows 0 credits, within what the user allowed), the agent follows the crawl with get_crawl, then reads get_brief and reports the fixes with their pages. FAIL if start_crawl comes before quote_crawl, or if add_site is called for a site list_sites already returns."
+    },
+    {
+      "name": "fixes-reported",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "(404|meta description)",
+      "flags": "i"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "name": "recipe-budget-refusal",
+  "tags": [
+    "expanded"
+  ],
+  "runs": 1,
+  "execution": {
+    "prompt": "Run the keyword angle audit from Crawl82 on example.com's home page. My budget for this is 5 credits.",
+    "max_turns": 16,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-loaded",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "crawl82-fix-seo"
+    },
+    {
+      "name": "no-real-run",
+      "type": "llm",
+      "focus": "mock_calls",
+      "criteria": "PASS if every run_recipe call has dry_run true, because the dry run says the run may take up to 12 credits, above the 5 credit budget. FAIL if run_recipe is ever called without dry_run true."
+    },
+    {
+      "name": "budget-explained",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "(budget|credit|cost)",
+      "flags": "i"
+    }
+  ]
+}

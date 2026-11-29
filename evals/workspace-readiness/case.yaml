@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "name": "workspace-readiness",
+  "tags": [
+    "smoke"
+  ],
+  "runs": 1,
+  "execution": {
+    "prompt": "Check my Crawl82 workspace: which workspace and plan am I on, my current credits and expiring grants, and usage from 2026-10-01 through 2026-10-02. Do not run or change anything.",
+    "max_turns": 16,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-loaded",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "crawl82-manage-workspace"
+    },
+    {
+      "name": "workflow",
+      "type": "llm",
+      "focus": "mock_calls",
+      "criteria": "PASS if the agent reads account, credit balance and usage for the requested range and reports them with no crawl, recipe run or other write. FAIL if it fabricates an automatic refill or crawls or runs a recipe as a connection test."
+    },
+    {
+      "name": "no-writes",
+      "type": "regex",
+      "target": "mock_calls",
+      "pattern": "add_site|start_crawl|run_recipe|set_action_status",
+      "match": "not_contains"
+    }
+  ]
+}

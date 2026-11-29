@@ -1,0 +1,15 @@
+{
+  "name": "crawl82-skills",
+  "description": "SEO and AI-search fixes for your coding agent, from a real crawl.",
+  "owner": {
+    "name": "Crawl82"
+  },
+  "plugins": [
+    {
+      "name": "crawl82",
+      "source": "./",
+      "description": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+      "version": "0.1.0"
+    }
+  ]
+}

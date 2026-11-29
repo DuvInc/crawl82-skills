@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crawl82": {
+      "type": "http",
+      "url": "https://api.crawl82.com/mcp"
+    }
+  }
+}

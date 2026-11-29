@@ -1,0 +1,11 @@
+interface:
+  display_name: "Fix your site's SEO with Crawl82"
+  short_description: "Crawl, get the fixes worth doing first, ship and verify them."
+  default_prompt: "Use $crawl82-fix-seo for this Crawl82 workflow."
+dependencies:
+  tools:
+    - type: mcp
+      value: crawl82
+      description: "Crawl82 site, crawl, fix and recipe tools"
+      transport: streamable_http
+      url: "https://api.crawl82.com/mcp"

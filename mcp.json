@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "crawl82": {
+      "type": "streamable-http",
+      "url": "https://api.crawl82.com/mcp"
+    }
+  }
+}

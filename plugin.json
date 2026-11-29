@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "crawl82",
+  "version": "0.1.0",
+  "description": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+  "author": {
+    "name": "Crawl82",
+    "url": "https://crawl82.com"
+  },
+  "homepage": "https://crawl82.com/docs",
+  "repository": "https://github.com/DuvInc/crawl82-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "crawler",
+    "search-console",
+    "technical-seo"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Crawl82",
+        "shortDescription": "SEO and AI-search fixes for your coding agent, from a real crawl.",
+        "longDescription": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+        "developerName": "Crawl82",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://crawl82.com",
+        "privacyPolicyURL": "https://crawl82.com/privacy-policy",
+        "termsOfServiceURL": "https://crawl82.com/terms-and-conditions",
+        "defaultPrompt": [
+          "Check my Crawl82 workspace, pages, credits and permissions without crawling anything.",
+          "Show me the five SEO fixes worth doing first on my site, with their pages.",
+          "Apply this week's Crawl82 fixes in this repository, then mark them done."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
