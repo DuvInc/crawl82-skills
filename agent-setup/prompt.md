@@ -9,7 +9,7 @@ has the news. Stop there. The rest of this document applies once this section
 is gone.
 
 Served at https://crawl82.com/agent.md.
-Source on GitHub: https://github.com/DuvInc/crawl82-skills/blob/main/agent-setup/prompt.md
+Source: https://crawl82.com/docs/agent-setup/prompt.md
 Version: 2026-11-29.
 
 Crawl82 crawls a website, checks it against SEO and AI-search controls, joins
