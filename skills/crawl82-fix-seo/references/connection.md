@@ -29,7 +29,7 @@ Scopes decide what a connection may do:
 | --- | --- |
 | account:read | get_account, get_credit_balance |
 | usage:read | get_usage |
-| sites:read | every read on sites, crawls, findings, pages, links and actions; free recipes; recipe dry runs |
+| sites:read | every read on sites, crawls, findings, pages, links and actions; recipe dry runs and fresh cached results |
 | sites:write | update_site, set_action_status, update_site_identity, cancel_crawl |
 | crawls:create | add_site, start_crawl (these read the plan's pages, then credits) |
 | recipes:run | run_recipe for a paid recipe (spends credits) |
