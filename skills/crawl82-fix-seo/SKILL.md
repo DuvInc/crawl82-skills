@@ -7,9 +7,10 @@ compatibility: Authenticated Crawl82 CLI, MCP or REST client. sites:read to read
 
 # Find and ship the SEO fixes that matter
 
-Read [connection](references/connection.md), [method selection](references/methods.md)
-and [the workflow in detail](references/fixes.md). Crawls and paid recipes
-spend the user's pages and credits, so the order below matters more than speed.
+Read [connection](references/connection.md), [method selection](references/methods.md),
+[recipe playbooks](references/playbooks.md) and [the workflow in detail](references/fixes.md).
+Crawls, full audits and paid recipes spend the user's pages and credits, so quote first and
+ask once per pack instead of skipping useful tools.
 
 1. Call get_account on the intended connection first. Stop on an
    authentication or scope error instead of trying another route. Note the
@@ -30,11 +31,17 @@ spend the user's pages and credits, so the order below matters more than speed.
    them: list_issue_urls for a finding's pages, get_page for one page as
    crawled, query_crawl_sql after describe_crawl_schema for anything else.
    control_reference explains a threshold and its sources.
-6. Go deeper only where the brief points. list_recipes gives each recipe's
-   question and its typical and maximum cost. Free recipes run on the crawl
-   at no cost. For a paid one, call run_recipe with dry_run true, show the
-   estimate and the balance, and run it only with approval covering that
-   cost (pass expected_revision and max_credits from the dry run).
+6. Go beyond the brief whenever the goal calls for it: `get_brief` covers
+   technical crawl health, while growth, content opportunities, CTR gaps,
+   cannibalization, broken backlinks, and AI citations live in the 34 recipes
+   and full audits. Match the user's goal to a workflow in
+   [recipe playbooks](references/playbooks.md) (or `quote_audit` for a full
+   site audit). Call `run_recipe` with dry_run true (always free) on the
+   pack's recipes, show one combined estimate against the credit balance, and
+   run it only with approval covering that cost (pass `expected_revision` and
+   `max_credits` from the dry run whenever `confirm_required` is true, i.e.
+   runs over 20 credits). Fresh cached results open for 0 credits with
+   `max_credits: 0`.
 7. Apply the fixes in the user's code when that is the task, and only there:
    Crawl82 reads the site, it never edits it. Then mark them with
    set_action_status: planned while in progress, done once shipped,
