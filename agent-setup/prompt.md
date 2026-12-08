@@ -1,16 +1,8 @@
 # Start with your AI agent
 
-## Not open yet: read this first
-
-Crawl82 opens soon. Sign-ups are closed until then, so setup cannot finish today.
-Install nothing and change no configuration. Tell the person, in one or two
-sentences, that Crawl82 will be available soon and that https://crawl82.com
-has the news. Stop there. The rest of this document applies once this section
-is gone.
-
 Served at https://crawl82.com/agent.md.
 Source: https://crawl82.com/docs/agent-setup/prompt.md
-Version: 2026-11-29.
+Version: 2026-12-04.
 
 Crawl82 crawls a website, checks it against SEO and AI-search controls, joins
 its Google Search Console and Bing data, and hands a coding agent the fixes
@@ -143,6 +135,15 @@ order is: `list_sites`, `quote_crawl` before any crawl, `get_brief` for the
 fixes worth doing first, check one against the crawl (`list_issue_urls`,
 `get_page`), a recipe's `dry_run` before running it, then mark what you hand to
 the developer with `set_action_status`.
+
+For "am I cited by ChatGPT" or "which brands do the AIs name", read the
+weekly AI visibility first: `get_ai_visibility` (free), then
+`get_prompt_answers` for one prompt. A brand named can be an example, not a
+recommendation: read the answer before saying so. A site with no tracked
+prompts gets ideas from `suggest_prompts`; track only the ones the person picks
+with `add_tracked_prompts` (it uses the plan's quota, no credits).
+`ask_prompts` asks again now and spends credits: quote it with `dry_run`
+first; the answers land a few minutes later.
 
 A refusal carrying `error.action_url` (no plan, not enough credits, a missing
 permission) is the link to give the person. Never buy credits, change a plan or
