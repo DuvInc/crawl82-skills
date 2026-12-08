@@ -25,16 +25,40 @@ const TOOLS = [
   "list_recipes", "run_recipe",
   "quote_audit", "start_audit", "list_audits", "get_audit", "list_audit_files", "read_audit_file",
 ];
-const RECIPES = ["verify_fix_impact", "notify_search_engines"];
+const RECIPES = [
+  "check_js_visibility", "audit_page_speed", "plan_structured_data", "check_preview_url",
+  "check_redirect_map", "audit_indexation_health", "notify_search_engines", "audit_bot_logs",
+  "audit_vertical_seo", "audit_anchor_quality", "define_official_anchors",
+  "route_traffic_to_money_pages", "plan_page_links", "generate_site_identity",
+  "score_business_fit", "audit_content_proof", "audit_content_quality", "detect_cannibalization",
+  "find_zombie_pages", "detect_duplicates", "diagnose_ctr_gap", "audit_keyword_angle",
+  "analyze_serp_gap", "cluster_keywords_serp", "diagnose_traffic_drop", "verify_fix_impact",
+  "discover_new_page_opportunities", "build_page_brief", "build_focus_page_plan",
+  "find_broken_backlinks", "snapshot_authority", "find_link_gap", "check_ai_citations",
+  "build_llms_txt",
+];
 
-test("skills name only MCP tools that exist", () => {
+test("skills name only MCP tools and recipes that exist", () => {
   const known = new Set([...TOOLS, ...RECIPES]);
+  const pattern = /\b(?:get|list|create|update|delete|run|suggest|cancel|send|add|start|quote|set|describe|query|search|control|verify|notify|check|audit|plan|define|route|generate|score|detect|find|diagnose|analyze|cluster|discover|build|snapshot)_[a-z_]+\b/g;
   for (const skill of config.skills) {
     const text = walk(resolve(ROOT, "skills", skill.name)).filter((f) => f.endsWith(".md"))
       .map((f) => readFileSync(resolve(ROOT, "skills", skill.name, f), "utf8")).join("\n");
-    for (const [tool] of text.matchAll(/\b(?:get|list|create|update|delete|run|suggest|cancel|send|add|start|quote|set|describe|query|search|control|verify|notify)_[a-z_]+\b/g)) {
-      if (["dry_run", "next_cursor", "credit_balance", "max_urls", "max_credits", "expected_revision", "force_refresh", "query_crawl_sql"].includes(tool) && !TOOLS.includes(tool)) continue;
-      assert.ok(known.has(tool), skill.name + " mentions unknown tool " + tool);
+    for (const [name] of text.matchAll(pattern)) {
+      if (["dry_run", "next_cursor", "credit_balance", "max_urls", "max_credits", "expected_revision", "force_refresh", "change_summary"].includes(name)) continue;
+      assert.ok(known.has(name), skill.name + " mentions unknown tool or recipe " + name);
+    }
+  }
+});
+
+test("skills never call any recipe free", () => {
+  for (const skill of config.skills) {
+    const text = walk(resolve(ROOT, "skills", skill.name)).filter((f) => f.endsWith(".md"))
+      .map((f) => readFileSync(resolve(ROOT, "skills", skill.name, f), "utf8")).join("\n");
+    assert.doesNotMatch(text, /\bfree recipes?\b/i, skill.name + " must not claim free recipes exist");
+    for (const recipe of RECIPES) {
+      const nearFree = new RegExp(`(?:\\bfree\\b[^.\\n]{0,40}\\b${recipe}\\b|\\b${recipe}\\b[^.\\n]{0,40}\\bfree\\b)`, "i");
+      assert.doesNotMatch(text, nearFree, skill.name + " must not describe " + recipe + " as free");
     }
   }
 });
