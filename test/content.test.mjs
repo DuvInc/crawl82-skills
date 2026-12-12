@@ -22,7 +22,7 @@ const TOOLS = [
   "set_action_status", "update_site", "quote_crawl", "start_crawl", "get_crawl", "cancel_crawl", "add_site",
   "describe_crawl_schema", "query_crawl_sql", "search_site_text", "get_page_outline", "get_schema_plan",
   "get_link_neighborhood", "list_links", "get_module_report", "get_site_identity", "update_site_identity",
-  "list_recipes", "run_recipe",
+  "list_recipes", "run_recipe", "list_skills", "get_skill", "plan_review",
   "quote_audit", "start_audit", "list_audits", "get_audit", "list_audit_files", "read_audit_file",
 ];
 const RECIPES = [
@@ -68,11 +68,17 @@ test("the mock catalogue is the real tool list", () => {
   for (const name of mocked) assert.ok(TOOLS.includes(name), "mock of unknown tool " + name);
 });
 
-test("the fix skill quotes before it spends", () => {
+test("the fix skill states the server's spending rule and quotes crawls", () => {
+  // The rule Crawl82's MCP server sends in its instructions (2026-12-12): small runs go without asking once the
+  // user asked for the job, larger ones and crawls that spend credits wait for approval, a user's budget wins.
   const text = readFileSync(resolve(ROOT, "skills/crawl82-fix-seo/SKILL.md"), "utf8");
-  assert.ok(text.indexOf("quote_crawl") < text.indexOf("Run start_crawl"));
-  assert.ok(text.indexOf("dry_run true") < text.indexOf("run it only with approval"));
+  assert.match(text, /20 credits or less needs no confirmation/);
+  assert.match(text, /Ask once before a run over 20 credits/);
+  assert.match(text, /confirm_required/);
+  assert.match(text, /budget the user gives always wins/i);
+  assert.ok(text.indexOf("quote_crawl") < text.indexOf("waits for the user's approval"));
   assert.match(text, /explicit request/);
+  assert.match(text, /get_skill/);
 });
 
 test("the workspace skill never mentions a spending call as an action", () => {

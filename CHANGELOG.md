@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `crawl82-fix-seo` reads Crawl82's guides (`get_skill`), follows the server's spending rule,
+  never takes a revision from an error as the user's yes, and points to `plan_review` for one goal.
+- The agent setup prompt is synced from the docs.
+
 ## 0.1.0
 
 - First release: two skills, `crawl82-manage-workspace` and `crawl82-fix-seo`.
