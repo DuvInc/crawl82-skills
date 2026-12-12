@@ -16,7 +16,8 @@ which pages, in what order, and what they cost.
 user has asked for the job, a run of 20 credits or less needs no confirmation: run what the guide
 calls for, then say what you spent. Ask once before a run over 20 credits (`confirm_required` in
 the dry run), before going past 100 credits in one request, and before any crawl or audit that
-spends credits. A budget the user gives always wins.
+spends credits. Never reuse a revision taken from an error message to skip that yes.
+A budget the user gives always wins.
 
 1. Call get_account on the intended connection first. Stop on an
    authentication or scope error instead of trying another route. Note the
