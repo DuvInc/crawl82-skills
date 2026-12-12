@@ -38,7 +38,10 @@ A budget the user gives always wins.
    `full-audit` for an audit or "improve my SEO", `page-review` for named
    pages, `grow-clicks`, `traffic-drop`, `ai-visibility`, `content-plan`,
    `technical-health`, and `choosing-pages` for which pages a tool runs on.
-   Several ids in one call: `full-audit,choosing-pages`.
+   Several ids in one call: `full-audit,choosing-pages`. For one goal,
+   `plan_review` (MCP), `crawl82 sites plan` (CLI) or
+   `GET /v1/sites/<id>/plan` (REST) answers the steps with the pages chosen
+   and each step priced, for free.
 6. Run every step of the guide before you answer. `get_brief` covers
    technical crawl health only; growth, CTR gaps, cannibalization, content,
    broken backlinks and AI citations come from the tools. Pick pages by

@@ -141,13 +141,21 @@ listed in configuration is not proof of a connection.
 
 ## 7. Then the work
 
-Install the skills if the client supports them:
+Before each job, read its guide: `get_skill` on MCP (`list_skills` lists them),
+`crawl82 skills get <id>` on the CLI, or `GET /v1/skills/<id>`. `full-audit`
+covers an audit or "improve my SEO"; others cover named pages, more clicks, a
+traffic drop, AI visibility, a content plan and technical health. Each says
+which tools to run, on which pages, in what order, and what they cost: the brief
+alone is technical health only. A run of 20 credits or less needs no
+confirmation once the person asked for the job; say what you spent. A dry run
+that answers `confirm_required` (over 20 credits) waits for their yes, and so
+does going past 100 credits in one request. Never reuse a revision taken from an
+error to skip that yes.
+Mark what you hand to the developer with `set_action_status`.
+
+Install the skills too if the client supports them:
 https://github.com/DuvInc/crawl82-skills (`crawl82-fix-seo` for the work,
-`crawl82-manage-workspace` for credits and permissions). Without them, the
-order is: `list_sites`, `quote_crawl` before any crawl, `get_brief` for the
-fixes worth doing first, check one against the crawl (`list_issue_urls`,
-`get_page`), a recipe's `dry_run` before running it, then mark what you hand to
-the developer with `set_action_status`.
+`crawl82-manage-workspace` for credits and permissions).
 
 For "am I cited by ChatGPT" or "which brands do the AIs name", read the
 weekly AI visibility first: `get_ai_visibility` (free), then

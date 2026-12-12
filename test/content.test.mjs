@@ -22,7 +22,7 @@ const TOOLS = [
   "set_action_status", "update_site", "quote_crawl", "start_crawl", "get_crawl", "cancel_crawl", "add_site",
   "describe_crawl_schema", "query_crawl_sql", "search_site_text", "get_page_outline", "get_schema_plan",
   "get_link_neighborhood", "list_links", "get_module_report", "get_site_identity", "update_site_identity",
-  "list_recipes", "run_recipe", "list_skills", "get_skill",
+  "list_recipes", "run_recipe", "list_skills", "get_skill", "plan_review",
   "quote_audit", "start_audit", "list_audits", "get_audit", "list_audit_files", "read_audit_file",
 ];
 const RECIPES = [
