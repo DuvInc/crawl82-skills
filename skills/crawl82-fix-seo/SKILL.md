@@ -50,6 +50,13 @@ A budget the user gives always wins.
    `confirm_required` is true. Fresh cached results open for 0 credits with
    `max_credits: 0`. Check a finding against the crawl before relaying it:
    list_issue_urls, get_page, query_crawl_sql after describe_crawl_schema.
+   For a fact about the web rather than a verdict on the site (a keyword's
+   searches, who ranks, what AI assistants answer, a competitor's traffic,
+   pages, keywords or backlinks), call the `data_*` tools (MCP), `crawl82 data`
+   (CLI) or `POST /v1/data/...` (REST). They need recipes:run and a plan, but
+   no site. `dry_run: true` gives the price for free. Volumes and traffic are
+   estimates: say so, compare sites with each other, and use Search Console
+   for the user's own site.
 7. Apply the fixes in the user's code when that is the task, and only there:
    Crawl82 reads the site, it never edits it. Then mark them with
    set_action_status: planned while in progress, done once shipped,
