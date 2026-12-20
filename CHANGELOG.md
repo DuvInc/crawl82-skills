@@ -4,6 +4,7 @@
 
 - `crawl82-fix-seo` reads Crawl82's guides (`get_skill`), follows the server's spending rule,
   never takes a revision from an error as the user's yes, and points to `plan_review` for one goal.
+- `crawl82-fix-seo` says when to call the `data_*` tools: facts about any keyword, prompt or domain.
 - The agent setup prompt is synced from the docs.
 
 ## 0.1.0

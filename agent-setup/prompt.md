@@ -34,7 +34,7 @@ configured server or an installed skill alone does not prove access.
 
 | The client | Use |
 | --- | --- |
-| Has a terminal and Node 20+ (Claude Code, Codex, Cursor, VS Code, Gemini CLI, any coding agent) | The CLI, section 3. It reaches everything the MCP server does, works in scripts, and its output is JSON off a terminal. |
+| Has a terminal and Node 20+ (Claude Code, Codex, Grok Build, VS Code, Gemini CLI, any coding agent) | The CLI, section 3. It reaches everything the MCP server does, works in scripts, and its output is JSON off a terminal. |
 | Has no terminal (claude.ai, ChatGPT, other hosted assistants) | The remote MCP server, section 4. |
 | Is an application with its own HTTP client | The REST API: https://api.crawl82.com/llms.txt and https://api.crawl82.com/openapi.json |
 
@@ -162,9 +162,10 @@ weekly AI visibility first: `get_ai_visibility` (free), then
 `get_prompt_answers` for one prompt. A brand named can be an example, not a
 recommendation: read the answer before saying so. A site with no tracked
 prompts gets ideas from `suggest_prompts`; track only the ones the person picks
-with `add_tracked_prompts` (it uses the plan's quota, no credits).
-`ask_prompts` asks again now and spends credits: quote it with `dry_run`
-first; the answers land a few minutes later.
+with `add_tracked_prompts` (it uses the plan's quota, no credits): each is
+asked within the hour, then every week, never on demand. A question asked once,
+without tracking it: `data_ai_answers` for the raw answers, or the
+`check_ai_citations` recipe for a verdict.
 
 A refusal carrying `error.action_url` (no plan, not enough credits, a missing
 permission) is the link to give the person. Never buy credits, change a plan or
