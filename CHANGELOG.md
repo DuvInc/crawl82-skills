@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `crawl82-fix-seo` starts from what the user asked (an open request, a goal, one question, an audit they
+  already have) and says how to go all the way: read the key pages, keep notes, follow a surprise to its
+  cause, name the pages, doubt an all-clear.
 - `crawl82-fix-seo` reads Crawl82's guides (`get_skill`), follows the server's spending rule,
   never takes a revision from an error as the user's yes, and points to `plan_review` for one goal.
 - `crawl82-fix-seo` says when to call the `data_*` tools: facts about any keyword, prompt or domain.
