@@ -18,7 +18,8 @@ balance, entitlements, capabilities and credential.scopes. capabilities.crawls
 describes the workspace feature; it does not prove that this connection holds
 crawls:create.
 
-If get_account is missing or returns an authentication, authorization or
+If get_account is missing, run `crawl82 account` in the terminal when there is one: the CLI does
+the same work. If neither answers, or the one the user connected returns an authentication, authorization or
 connection error, stop this workflow before any write, crawl or recipe. Explain the reconnect or missing-scope step. Do not probe a write tool
 or switch transports or accounts to work around a failed preflight. Resume only
 after a successful account check on the intended connection.

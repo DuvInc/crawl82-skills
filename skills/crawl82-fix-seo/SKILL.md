@@ -1,11 +1,15 @@
 ---
 name: crawl82-fix-seo
-description: Crawl a site with Crawl82, get the handful of SEO and AI-search fixes worth doing first with their exact pages, check them against the crawl, apply them in the user's code, mark them, and verify after the next crawl. Use when the user wants to improve a site's SEO or its place in AI answers without saying how, an SEO or GEO audit, a fix list for a coding agent, a deeper recipe (keyword angle, internal links, AI citations, backlinks), or to check that shipped fixes worked. Not for credits or permissions alone (use crawl82-manage-workspace).
+description: SEO work on a site with Crawl82, reached by its MCP tools or by the `crawl82` command in the terminal (one of the two is enough). Use before reading a site by hand, for any SEO or AI-search request, such as a complete audit, more traffic from Google, what to fix or do first, a traffic drop, content ideas, internal links, AI citations, backlinks, one question about many pages, or checking that shipped fixes worked. Crawl82 has the whole site crawled, with the exact pages of each problem, search data and a guide for each job. Not for credits or permissions alone (use crawl82-manage-workspace).
 license: MIT
 compatibility: Authenticated Crawl82 CLI, MCP or REST client. sites:read to read, sites:write to mark fixes, crawls:create to add a site or crawl, recipes:run for paid recipes.
 ---
 
 # Find and ship the SEO fixes that matter
+
+**Find your way in first.** Crawl82's MCP tools in this session (`get_account`), or the terminal: run
+`crawl82 account`. No MCP tool does not mean no Crawl82: conclude that only after the command failed too.
+Tools are named here as on MCP; `crawl82 --help` lists the same ones as commands.
 
 Read [connection](references/connection.md), [method selection](references/methods.md),
 [recipe playbooks](references/playbooks.md) and [the workflow in detail](references/fixes.md).
@@ -53,7 +57,7 @@ the report is written. The value is in what comes after.
 
 ## The steps
 
-1. Call get_account on the intended connection first. Stop on an
+1. Call get_account (CLI: `crawl82 account`) on the intended connection first. Stop on an
    authentication or scope error instead of trying another route. Note the
    plan, the credits and the scopes held.
 2. Find the site with list_sites. Reuse it when it is there; a site already

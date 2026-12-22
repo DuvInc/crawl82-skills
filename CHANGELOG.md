@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `crawl82-fix-seo` says that the `crawl82` command is a way in, as good as MCP. With the CLI alone, three
+  test agents of three looked for MCP tools, found none and did the audit by hand.
 - `crawl82-fix-seo` puts one question to hundreds of pages in one run (`ask_pages`), accepts a price in
   advance within the user's budget (`accept_quote`), and names the CLI for large results. Verified with CLI 0.13.0.
 - `crawl82-fix-seo` starts from what the user asked (an open request, a goal, one question, an audit they
