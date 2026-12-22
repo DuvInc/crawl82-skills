@@ -10,7 +10,7 @@ file access.
 | Skill | Outcome |
 | --- | --- |
 | `crawl82-manage-workspace` | Identify the workspace; check plan, credits, expiring grants, usage and the permissions this connection holds. Read-only. |
-| `crawl82-fix-seo` | Crawl a site, get the fixes worth doing first with their pages, check them, ship them in your code, mark them and verify them. Quotes every crawl and paid recipe first. |
+| `crawl82-fix-seo` | Any SEO or AI-search job on a site: an audit, more clicks, a traffic drop, what to write, AI answers, one question over hundreds of pages, one keyword. Finds the pages, checks them, ships the fixes in your code and verifies them. Asks before a run over 20 credits. |
 
 ## Install
 
@@ -22,13 +22,13 @@ published at https://crawl82.com/docs/agent-setup/prompt.md.
 Install a selected skill in a compatible coding agent:
 
 ```sh
-npx skills add https://github.com/DuvInc/crawl82-skills/tree/v0.1.0 --skill crawl82-manage-workspace --agent codex
+npx skills add https://github.com/DuvInc/crawl82-skills/tree/v0.2.0 --skill crawl82-manage-workspace --agent codex
 ```
 
 For Claude Code, clone the release and add its local marketplace:
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/DuvInc/crawl82-skills.git
+git clone --branch v0.2.0 --depth 1 https://github.com/DuvInc/crawl82-skills.git
 ```
 
 ```text
@@ -62,6 +62,8 @@ an API key into a conversation or copy someone else's workspace credential.
 ## Example requests
 
 - "Check my Crawl82 workspace, credits, expiring grants and permissions without running anything."
+- "My traffic fell since last month. Find out why."
+- "Which of my blog posts name a competitor, and which one?"
 - "Show me the five SEO fixes worth doing first on my site, with their pages."
 - "Apply this week's Crawl82 fixes in this repository, then mark them done."
 - "Recrawl my site if it stays within this month's pages, then tell me what changed."

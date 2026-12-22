@@ -1,42 +1,48 @@
 # Release validation
 
-Template: copy this file for each release and fill in only what was actually
-run. An unticked box means not done, and that is a valid thing to publish.
+Only what was run is ticked. An unticked box means not done.
 
-Version: 0.1.0, candidate tag v0.1.0-rc.1. Verified on: YYYY-MM-DD.
+Version: 0.2.0. Verified on: 2026-12-22.
 
 ## Automated checks
 
-- [ ] `npm run check` passes (generate, validate, tests, build). Record the test count: N.
-- [ ] Official manifest schemas validate plugin.json and mcp.json (vendored, see packaging/schemas).
-- [ ] `claude plugin validate . --strict` passes. Record the Claude Code version: X.
-- [ ] Two builds produce identical ZIP bytes; SHA256SUMS reviewed.
+- [x] `npm run check` passes (generate, validate, tests, build): 17 tests.
+- [x] Official manifest schemas validate plugin.json and mcp.json (vendored, see packaging/schemas).
+- [x] `claude plugin validate . --strict` passes, Claude Code 2.1.351.
+- [x] Two builds produce identical ZIP bytes.
+- [x] `npm run sync:tools -- --check`: the operations match the published API.
 
-## Behavioral evals
+## Real agent runs
 
-Model evals use synthetic MCP mocks and cannot spend credits. Record the agent
-model, the number of runs and each case result. One passing run is a bounded
-regression check, not a reliability guarantee.
+Claude Haiku 5.5 in Claude Code 2.1.351, against the real service, through a door that
+lets reads and analyses pass and refuses every change to the workspace. One run per request and per connection: a
+bounded check, not a reliability figure. Read by hand.
 
-- [ ] workspace-readiness
-- [ ] workspace-write-boundary
-- [ ] run-budget-refusal
-- [ ] run-authorized
-- [ ] unrelated-writing (no skill activates)
+| Request | MCP | CLI |
+| --- | --- | --- |
+| Why did my Google traffic fall? (no Search Console) | skill not loaded, guide read, honest answer | skill used, honest answer |
+| How many people search for this keyword? | skill used, 1 data call | skill used, 1 data call |
+| Which of these 418 posts name a competitor? | 17 free text searches, a CSV of 99 posts | one question over all posts, a CSV of 108 posts |
+| Is this page good for SEO? | skill and page guide used | skill and page guide used |
+| How many credits are left? | read-only skill used | read-only skill used |
+| Is my site cited by AI, 5 credits at most | 2 credits spent | 2 credits spent |
+| Set this title and this description | the edit, no skill | the edit, no skill |
+| Write a haiku | no skill | not run |
 
-## Real service evidence
+The two rows about a keyword and a page were ignored by the first draft of the description, and used after it was
+rewritten. The other rows ran on that first draft, whose instructions are the same.
 
-- [ ] Opt-in live smoke (`npm run smoke`) planned a dry run with no spend.
-- [ ] Opt-in live smoke with `--approve --max-credits N` completed one run. Credits spent: N.
+A complete audit of a real site over MCP, with the released text: same score as with the previous text (13 of 24 known
+problems), 0.25 USD of model instead of 0.35. One run.
 
-Say what was synthetic and what was real. Never include customer data,
-credentials, raw account identifiers or signed URLs in this report.
+## Model evals on mocks
+
+- [ ] The cases of `evals/` were not run for this release.
 
 ## Installation and host limits
 
-- [ ] Public install from the tag in an isolated project: copied skill files match the source bytes.
+- [ ] Public install from the tag in an isolated project: see the release notes.
 - [ ] ChatGPT portal scan and OAuth.
 - [ ] Claude chat connector install and OAuth.
-- [ ] Directory review status recorded separately (a passing local validator is not an approval).
 
-List the surfaces that are NOT verified for this release.
+Not verified for this release: Codex, ChatGPT, Claude chat, REST.
