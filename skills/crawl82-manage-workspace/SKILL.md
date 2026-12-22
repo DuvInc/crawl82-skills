@@ -1,6 +1,6 @@
 ---
 name: crawl82-manage-workspace
-description: Identify the connected Crawl82 workspace and check its plan, pages left this month, credit balance, expiring credit grants, usage and the permissions this connection holds, using read-only tools. Use for onboarding, "how many credits do I have", "can this connection crawl" and access problems. Not for crawling, reading a site or running recipes (use crawl82-fix-seo), and not for changing members, roles, billing or credentials, which happen in the Crawl82 app.
+description: Identify the connected Crawl82 workspace, through its MCP tools or the `crawl82` command in the terminal, and check its plan, pages left this month, credit balance, expiring credit grants, usage and the permissions this connection holds, using read-only tools. Use for onboarding, "how many credits do I have", "can this connection crawl" and access problems. Not for crawling, reading a site or running recipes (use crawl82-fix-seo), and not for changing members, roles, billing or credentials, which happen in the Crawl82 app.
 license: MIT
 compatibility: Crawl82 CLI, authenticated MCP or REST client. Members, roles, invitations, billing and credential administration require the Crawl82 web app.
 ---
@@ -15,8 +15,9 @@ changes nothing, so it never spends credits.
    usage, or diagnose why something is refused. Onboarding a connection is
    distinct from creating a workspace. Do not crawl or run a recipe as a
    connectivity test, and never create credentials silently.
-2. Reuse the user's configured connection. If it is missing, point to the
-   supported OAuth flow and stop. Do not ask for a token in chat, and do not
+2. Reuse the user's configured connection: the MCP tools of this session, or
+   `crawl82 account` in the terminal. A missing MCP tool alone proves nothing.
+   If both are missing, give the user https://crawl82.com/agent.md and stop. Do not ask for a token in chat, and do not
    start an interactive login unless the request covers setup.
 3. Call get_account on the intended connection before anything else. Report
    the workspace name and slug, the plan, the balance and the entitlements.

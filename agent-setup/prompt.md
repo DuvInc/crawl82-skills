@@ -2,7 +2,7 @@
 
 Served at https://crawl82.com/agent.md.
 Source: https://crawl82.com/docs/agent-setup/prompt.md
-Version: 2026-12-11.
+Version: 2026-12-22.
 
 Crawl82 crawls a website, checks it against SEO and AI-search controls, joins
 its Google Search Console and Bing data, and hands a coding agent the fixes
@@ -66,6 +66,14 @@ The person reviews and can untick anything on the consent screen. Holding a
 permission is not permission to act. For a host that only speaks stdio MCP, run
 `crawl82 mcp` after the login. `crawl82 help --json` describes every command,
 flag and exit code.
+
+A later conversation does not see that the CLI is there: unlike an MCP server, no
+tool list names it. Install the skills of section 7, and offer to add this line
+to the agent's instructions file of the project (AGENTS.md, CLAUDE.md):
+
+```text
+SEO, search traffic and AI answers for this site: use Crawl82 with the `crawl82` command (start with `crawl82 account`, then `crawl82 skills list`).
+```
 
 ## 4. The MCP server
 
