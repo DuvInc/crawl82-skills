@@ -22,7 +22,7 @@ const TOOLS = [
   "set_action_status", "update_site", "quote_crawl", "start_crawl", "get_crawl", "cancel_crawl", "add_site",
   "describe_crawl_schema", "query_crawl_sql", "search_site_text", "get_page_outline", "get_schema_plan",
   "get_link_neighborhood", "list_links", "get_module_report", "get_site_identity", "update_site_identity",
-  "list_recipes", "run_recipe", "list_skills", "get_skill", "plan_review",
+  "list_recipes", "run_recipe", "get_recipe_run", "list_skills", "get_skill", "plan_review",
   "quote_audit", "start_audit", "list_audits", "get_audit", "list_audit_files", "read_audit_file",
 ];
 const RECIPES = [
@@ -35,17 +35,17 @@ const RECIPES = [
   "analyze_serp_gap", "cluster_keywords_serp", "diagnose_traffic_drop", "verify_fix_impact",
   "discover_new_page_opportunities", "build_page_brief", "build_focus_page_plan",
   "find_broken_backlinks", "snapshot_authority", "find_link_gap", "check_ai_citations",
-  "build_llms_txt",
+  "build_llms_txt", "ask_pages",
 ];
 
 test("skills name only MCP tools and recipes that exist", () => {
   const known = new Set([...TOOLS, ...RECIPES]);
-  const pattern = /\b(?:get|list|create|update|delete|run|suggest|cancel|send|add|start|quote|set|describe|query|search|control|verify|notify|check|audit|plan|define|route|generate|score|detect|find|diagnose|analyze|cluster|discover|build|snapshot)_[a-z_]+\b/g;
+  const pattern = /\b(?:ask|get|list|create|update|delete|run|suggest|cancel|send|add|start|quote|set|describe|query|search|control|verify|notify|check|audit|plan|define|route|generate|score|detect|find|diagnose|analyze|cluster|discover|build|snapshot)_[a-z_]+\b/g;
   for (const skill of config.skills) {
     const text = walk(resolve(ROOT, "skills", skill.name)).filter((f) => f.endsWith(".md"))
       .map((f) => readFileSync(resolve(ROOT, "skills", skill.name, f), "utf8")).join("\n");
     for (const [name] of text.matchAll(pattern)) {
-      if (["dry_run", "next_cursor", "credit_balance", "max_urls", "max_credits", "expected_revision", "force_refresh", "change_summary"].includes(name)) continue;
+      if (["dry_run", "run_id", "next_cursor", "credit_balance", "max_urls", "max_credits", "expected_revision", "force_refresh", "change_summary"].includes(name)) continue;
       assert.ok(known.has(name), skill.name + " mentions unknown tool or recipe " + name);
     }
   }

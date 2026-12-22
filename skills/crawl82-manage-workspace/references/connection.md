@@ -43,7 +43,7 @@ member's role allows.
 ## CLI
 
 Use the official @crawl82/cli package. The verified version for this release
-is 0.5.0. Run crawl82 help --json or a command's --help before using
+is 0.13.0. Run crawl82 help --json or a command's --help before using
 an unfamiliar option.
 
 Read-only login, enough for diagnostics and reading a site:

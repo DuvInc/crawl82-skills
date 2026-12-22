@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `crawl82-fix-seo` puts one question to hundreds of pages in one run (`ask_pages`), accepts a price in
+  advance within the user's budget (`accept_quote`), and names the CLI for large results. Verified with CLI 0.13.0.
 - `crawl82-fix-seo` starts from what the user asked (an open request, a goal, one question, an audit they
   already have) and says how to go all the way: read the key pages, keep notes, follow a surprise to its
   cause, name the pages, doubt an all-clear.
