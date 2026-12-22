@@ -29,8 +29,8 @@ bounded check, not a reliability figure. Read by hand.
 | Set this title and this description | the edit, no skill | the edit, no skill |
 | Write a haiku | no skill | not run |
 
-The two rows about a keyword and a page were ignored by the first draft of the description, and used after it was
-rewritten. The other rows ran on that first draft, whose instructions are the same.
+The rows about a keyword, a page and the 418 posts over MCP ran on the released text; the others on a draft with the
+same instructions and another description.
 
 A complete audit of a real site over MCP, with the released text: same score as with the previous text (13 of 24 known
 problems), 0.25 USD of model instead of 0.35. One run.

@@ -2,17 +2,15 @@
 
 ## 0.2.0 (2026-12-22)
 
-- `crawl82-fix-seo` is found and used with the CLI alone. Before, agents that had the `crawl82` command and no
-  MCP server looked for MCP tools, found none and worked by hand.
-- It is shorter and says what does not change: how to get in, what to spend, how to work, how to report. Which
-  tools to run on which pages now comes only from Crawl82's guides (`get_skill`), always up to date. The old
-  playbooks page, a second copy of them, is gone.
+- `crawl82-fix-seo` works with the MCP server or with the `crawl82` command alone, whichever your agent has.
+- Shorter, and always up to date: how to get in, spend, work and report. Which tools to run on which pages comes from
+  Crawl82's live guides.
 - It starts from what the user asked: the whole path for an open request, one read for one question, nothing for a
   small edit already spelled out.
 - One question asked of hundreds of pages in one run (`ask_pages`), a price accepted in advance within the user's
   budget (`accept_quote`), long runs in the background.
 - The table of operations is written from the published API contract (`npm run sync:tools`): 66 operations on MCP,
-  the CLI and REST, where it listed 21.
+  the CLI and REST.
 - Checked with CLI 0.13.0.
 
 ## 0.1.0
