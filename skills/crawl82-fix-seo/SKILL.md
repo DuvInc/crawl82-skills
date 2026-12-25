@@ -1,6 +1,6 @@
 ---
 name: crawl82-fix-seo
-description: Answer any question about a website's SEO, one page or the whole site, and any question about what people search on Google or what AI assistants answer, with Crawl82's crawl and measured data, through its MCP tools or the `crawl82` command in the terminal. Use it before a web search and before fetching pages by hand, for an SEO or GEO audit, whether a page is good for SEO, more traffic or clicks, why traffic fell, what to fix, write, merge or remove, how many people search for a keyword, who ranks, competitors, backlinks, internal links, page speed, structured data, being cited by ChatGPT or Google AI, one question about many pages, or whether shipped fixes worked. Not for credits or permissions alone (use crawl82-manage-workspace), nor for a small edit the user already spelled out (a title to change, a tag to add).
+description: Answer any question about a website's SEO, one page or the whole site, and any question about what people search on Google or what AI assistants answer, with Crawl82's crawl and measured data, through its MCP tools or the `crawl82` command in the terminal. Use it before a web search and before fetching pages by hand, for an SEO or GEO audit, whether a page is good for SEO, more traffic or clicks, why traffic fell, what to fix, write, merge or remove, how many people search for a keyword, which keyword a page should aim at, who ranks, competitors, backlinks, internal links, page speed, structured data, being cited by ChatGPT or Google AI, one question about many pages, or whether shipped fixes worked. Not for credits or permissions alone (use crawl82-manage-workspace), nor for a small edit the user already spelled out (a title to change, a tag to add).
 license: MIT
 compatibility: Authenticated Crawl82 CLI, MCP or REST client. sites:read to read, sites:write to mark fixes, crawls:create to add a site or crawl, recipes:run for tools and data that spend credits.
 ---
@@ -45,6 +45,7 @@ call, separated by commas.
 | A review of pages they name | `page-review` | Those pages, or their template |
 | To know whether it worked, or a deploy just happened | `ship-and-verify` | Every step |
 | The same question about many pages ("which posts name a price?") | `choosing-pages` | One `ask_pages` run, not one read a page |
+| Which keyword a page should aim at, or a new title for it | `choosing-pages` | Read who ranks for each keyword, then `audit_keyword_angle` on the page |
 | One fact: a page, a keyword's searches, who ranks, a competitor | none | The one read or `data_*` tool that answers, then stop. Offer the next step in one line. |
 | To work from an audit Crawl82 already made (a folder with INDEX.md, or `list_audits`) | `ship-and-verify` | Its work orders in order, each checked on the live page first |
 
@@ -79,6 +80,9 @@ from the tools: a review that stops at the brief misses them.
   waits for it by itself.
 - **Check before you claim.** Open one page behind each finding you put at the top. The page says otherwise: the
   finding goes out, and its action is dismissed with the reason. See [findings](references/findings.md).
+- **A volume is not a target.** Before you give a keyword to a page, read its results (`data_serp`). They must be pages
+  of the same kind, answering the same need. Otherwise drop it for that page, however many searches it has. The
+  `intent` label does not tell you.
 - **Doubt an all-clear.** A thing is clean only when a tool or a read covered every page concerned. A tool that
   could not read them has cleared nothing.
 - **Say what is an estimate.** Searches, traffic and difficulty from `data_*` tools are estimates; Search Console

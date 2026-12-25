@@ -22,13 +22,13 @@ published at https://crawl82.com/docs/agent-setup/prompt.md.
 Install a selected skill in a compatible coding agent:
 
 ```sh
-npx skills add https://github.com/DuvInc/crawl82-skills/tree/v0.2.0 --skill crawl82-manage-workspace --agent codex
+npx skills add https://github.com/DuvInc/crawl82-skills/tree/v0.2.1 --skill crawl82-manage-workspace --agent codex
 ```
 
 For Claude Code, clone the release and add its local marketplace:
 
 ```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/DuvInc/crawl82-skills.git
+git clone --branch v0.2.1 --depth 1 https://github.com/DuvInc/crawl82-skills.git
 ```
 
 ```text
