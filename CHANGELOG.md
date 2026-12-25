@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-25)
+
+- `crawl82-fix-seo` reads who ranks for a keyword before it gives that keyword to a page: a search volume does not say
+  which kind of page Google shows.
+
 ## 0.2.0 (2026-12-22)
 
 - `crawl82-fix-seo` works with the MCP server or with the `crawl82` command alone, whichever your agent has.
