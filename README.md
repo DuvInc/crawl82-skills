@@ -50,7 +50,7 @@ names unchanged. An individual skill installation may need a separate MCP setup.
 For a terminal workflow, install the CLI and sign in on your machine:
 
 ```sh
-npm install --global @crawl82/cli@0.13.0
+npm install --global @crawl82/cli@0.15.0
 crawl82 auth login --scope account:read,usage:read,sites:read
 crawl82 account --json
 ```

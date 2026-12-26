@@ -45,7 +45,7 @@ member's role allows.
 
 ## CLI
 
-Use the official @crawl82/cli package, 0.13.0 or later: the version these
+Use the official @crawl82/cli package, 0.15.0 or later: the version these
 instructions were checked with. A command's --help, or crawl82 help --json, gives
 its options.
 

@@ -13,6 +13,33 @@
 `get_brief` ranks the open actions by what they are worth; pages with Search Console clicks rank higher. An empty
 brief on a fresh crawl means nothing crossed its threshold: `list_issues` still shows the rest.
 
+## Clicks and positions, read from Google now
+
+`query_search_performance` reads Search Console at the moment of the call, free, against the period before.
+Filter in the call, not by hand afterwards.
+
+| Question | Fields |
+| --- | --- |
+| Which pages lose the most | `by: page`, `sort: clicks_change`, `dir: asc`. The same `by` query, country or device says whether one search, one market or phones fell. |
+| Since when | `by: day`, `period: 3m`, then `from` and `to` for exact dates |
+| One country, one device | A condition on `country` (`fra`, `FR` or `France`) or `device` |
+| Several words at once | `{"column":"query","op":"contains","value":["epub","srt"]}`: either word |
+| Searches on page 2 of Google | `by: query`, with `position` `gt` 10 and `position` `lte` 20 |
+
+```sh
+crawl82 search-performance <site_id> --by page --country France --device mobile --sort clicks_change --dir asc
+crawl82 search-performance <site_id> --by query --query epub,srt --conditions '[{"column":"position","op":"gt","value":10},{"column":"position","op":"lte","value":20}]' --sort impressions
+```
+
+- All conditions must hold. On a query, page, country or device they also change `totals`; on a figure they only
+  pick rows.
+- `ctr` is a share (0.02 is 2 %). A positive `places_gained` is a better position.
+- `compared_with: null`: Google does not hold the period before. Say so, do not call it a fall.
+- `notes` says what Google leaves out, such as rare searches it never names. Repeat it with the numbers.
+- `app_url`, when present, opens the same view in the Crawl82 app: give it to the user.
+
+For a page's clicks beside its status, title or links, use `query_pages`. For past crawls, use `query_crawl_sql`.
+
 ## A finding that is wrong for this site
 
 A deliberate 410, a page kept out of Google on purpose, a rule of the product: Crawl82 cannot know. Check against
@@ -29,7 +56,8 @@ comes back returns to open. An action marked done that a later crawl still finds
 ## What is missing without a connection
 
 Search Console and Bing are connected by the site's owner in the Crawl82 app; an agent cannot do it. Without
-Search Console there are no real clicks, impressions or positions, and `diagnose_traffic_drop` cannot run. Say so in
+Search Console there are no real clicks, impressions or positions, and `query_search_performance` and
+`diagnose_traffic_drop` cannot run. Say so in
 one line, run the rest, and give the tools that need a search the `query` yourself.
 
 ## Pages a crawl may read

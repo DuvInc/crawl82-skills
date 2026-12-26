@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crawl82",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
   "author": {
     "name": "Crawl82",

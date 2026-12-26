@@ -46,6 +46,7 @@ call, separated by commas.
 | To know whether it worked, or a deploy just happened | `ship-and-verify` | Every step |
 | The same question about many pages ("which posts name a price?") | `choosing-pages` | One `ask_pages` run, not one read a page |
 | Which keyword a page should aim at, or a new title for it | `choosing-pages` | Read who ranks for each keyword, then `audit_keyword_angle` on the page |
+| What rose or fell on Google: a page, a search, a country, a device, since a date | none | `query_search_performance`, free, filtered in the call. The whole cause of a fall is the `traffic-drop` guide. |
 | One fact: a page, a keyword's searches, who ranks, a competitor | none | The one read or `data_*` tool that answers, then stop. Offer the next step in one line. |
 | To work from an audit Crawl82 already made (a folder with INDEX.md, or `list_audits`) | `ship-and-verify` | Its work orders in order, each checked on the live page first |
 

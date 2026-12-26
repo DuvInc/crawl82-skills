@@ -643,6 +643,153 @@
       }
     },
     {
+      "name": "query_search_performance",
+      "title": "Query Search Console",
+      "description": "Google Search Console, read now: clicks, impressions, click rate and position by page, query, country, device or day, filtered on any of them, against the period before. For what rose or fell, where, since when, brand against the rest, queries on page 2. For a page's clicks beside its status or links, query_pages. Free.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "by": {
+            "description": "What each row is: page (default), query, country, device or day.",
+            "type": "string",
+            "enum": [
+              "page",
+              "query",
+              "country",
+              "device",
+              "day"
+            ]
+          },
+          "period": {
+            "description": "28d (default), 3m or 16m, ending on the last day Google has counted, or on `to`.",
+            "type": "string",
+            "enum": [
+              "28d",
+              "3m",
+              "16m"
+            ]
+          },
+          "from": {
+            "description": "First day, YYYY-MM-DD, instead of period: since a release, for instance.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "to": {
+            "description": "Last day, YYYY-MM-DD. Default: the last day Google has counted, two or three days ago.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "conditions": {
+            "description": "All must hold. query and page choose which searches count, totals included: contains, not_contains, is, is_not, with one text or a list (any of them; none of them for the negative ones). country (fra, FR or France) and device (DESKTOP, MOBILE, TABLET) too: is_any_of, is_none_of. On a figure (clicks, impressions, ctr, position and the changes: gt, gte, lt, lte, is, is_not), a condition keeps rows and leaves the totals.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "query",
+                    "page",
+                    "country",
+                    "device",
+                    "clicks",
+                    "impressions",
+                    "ctr",
+                    "position",
+                    "clicks_change",
+                    "impressions_change",
+                    "places_gained"
+                  ]
+                },
+                "op": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 2048
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "column",
+                "op",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sort": {
+            "description": "Default clicks; by day, the date. clicks_change with dir asc: the biggest losses first.",
+            "type": "string",
+            "enum": [
+              "clicks",
+              "impressions",
+              "ctr",
+              "position",
+              "clicks_change",
+              "impressions_change",
+              "places_gained"
+            ]
+          },
+          "dir": {
+            "description": "Sort direction. Default desc.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "limit": {
+            "description": "Rows, at most 200. Default 25; by day, 200.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "description": "Skip this many rows.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "site_id": {
+            "type": "string",
+            "pattern": "^site_[abcdefghjkmnpqrstuvwxyz23456789]{12}$",
+            "description": "The site's id (site_…), from list_sites."
+          }
+        },
+        "required": [
+          "site_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_page",
       "title": "Read one crawled page",
       "description": "One crawled URL in full: status, indexability, title, description, headings, canonical, links in and out, Search Console numbers, and its findings. Costs nothing and changes nothing.",
@@ -1374,9 +1521,9 @@
       }
     },
     {
-      "name": "get_module_report",
-      "title": "Get intelligence module report",
-      "description": "Read one intelligence module (technical, linking, pruning, serp, opportunities, backlinks, ai_readiness) including deterministic findings, transparent data-tier coverage, cached insights, and runnable recipes. Costs nothing and changes nothing. Start here to inspect a whole SEO/GEO area before running paid recipes.",
+      "name": "get_topic_report",
+      "title": "Get a topic's report",
+      "description": "One topic (technical_health, internal_links, content_cleanup, rankings_and_clicks, new_pages, backlinks, ai_search): its findings, the saved tool runs, and the recipes that go further. Read it before paying for a recipe. Free.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1386,28 +1533,51 @@
             "type": "string",
             "pattern": "^crawl_[abcdefghjkmnpqrstuvwxyz23456789]{12}$"
           },
+          "insights_offset": {
+            "description": "The saved runs' index comes 150 tool-and-page pairs at a time, newest first: the insights_next_offset of the previous answer.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "data_field": {
+            "description": "One block of the topic's findings, whole: a name data_note lists, or a dotted path to a nested part (anchor_audit.cannibalization).",
+            "type": "string",
+            "maxLength": 200
+          },
+          "data_offset": {
+            "description": "With data_field on a list: the first item (next_offset of the previous answer).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "data_limit": {
+            "description": "With data_field on a list: how many items (default 50, at most 200).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
           "site_id": {
             "type": "string",
             "pattern": "^site_[abcdefghjkmnpqrstuvwxyz23456789]{12}$",
             "description": "The site's id (site_…), from list_sites."
           },
-          "module": {
+          "topic": {
             "type": "string",
             "enum": [
-              "technical",
-              "linking",
-              "pruning",
-              "serp",
-              "opportunities",
+              "technical_health",
+              "internal_links",
+              "content_cleanup",
+              "rankings_and_clicks",
+              "new_pages",
               "backlinks",
-              "ai_readiness"
+              "ai_search"
             ],
-            "description": "Which module to read: technical, linking, pruning, serp, opportunities, backlinks, or ai_readiness."
+            "description": "Which topic to read."
           }
         },
         "required": [
           "site_id",
-          "module"
+          "topic"
         ],
         "additionalProperties": false
       },
