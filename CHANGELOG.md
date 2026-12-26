@@ -4,7 +4,7 @@
 
 - `crawl82-fix-seo` reads Search Console live with `query_search_performance` (`crawl82 search-performance`): by page,
   search, country, device or day, filtered, against the period before.
-- Topics have one name everywhere: `get_topic_report` and `crawl82 topics get`. The old names still answer.
+- Topics have one name everywhere: `get_topic_report` and `crawl82 topics get`.
 - Needs CLI 0.15.0.
 
 ## 0.2.1 (2026-12-25)
