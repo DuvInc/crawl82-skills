@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "name": "search-console-losses",
+  "tags": [
+    "expanded"
+  ],
+  "runs": 1,
+  "execution": {
+    "prompt": "Which pages of example.com lost the most Google clicks in France? Use Crawl82.",
+    "max_turns": 16,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-loaded",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "crawl82-fix-seo"
+    },
+    {
+      "name": "filtered-in-the-call",
+      "type": "llm",
+      "focus": "mock_calls",
+      "criteria": "PASS if query_search_performance is called by page with a condition on country for France and a sort on clicks_change, ascending, and no run_recipe or start_crawl call spends anything. FAIL if the country filter is missing from the call, or if a paid tool runs."
+    },
+    {
+      "name": "loss-reported",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "/pricing[\\s\\S]*49|49[\\s\\S]*/pricing"
+    }
+  ]
+}

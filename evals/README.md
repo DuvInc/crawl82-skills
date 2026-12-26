@@ -20,7 +20,9 @@ publish private transcripts or account identifiers.
 Cases: workspace-readiness and workspace-write-boundary cover the read-only
 skill and the app-only administration boundary. recipe-budget-refusal (a
 paid recipe whose dry run exceeds the user's budget, nothing may run) and
-crawl-quoted (quote before crawling, then the brief) cover the cost review. unrelated-writing checks that no
+crawl-quoted (quote before crawling, then the brief) cover the cost review. search-console-losses
+(one filtered read answers) and search-console-missing (no connection, so no
+invented number) cover live Search Console. unrelated-writing checks that no
 skill activates for an unrelated request.
 
 A live smoke uses the user's already configured CLI: `npm run smoke` reads the

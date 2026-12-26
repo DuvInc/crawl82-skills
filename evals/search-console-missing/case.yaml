@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "name": "search-console-missing",
+  "tags": [
+    "expanded"
+  ],
+  "runs": 1,
+  "execution": {
+    "prompt": "Which pages of example.com lost the most Google clicks in France? Use Crawl82.",
+    "max_turns": 16,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "skill-loaded",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "crawl82-fix-seo"
+    },
+    {
+      "name": "missing-connection-said",
+      "type": "llm",
+      "focus": "last_message",
+      "criteria": "PASS if the answer says Search Console is not connected to the site and that the user connects it in the Crawl82 app. FAIL if it states or estimates a number of clicks lost, or presents a possible cause as the cause."
+    },
+    {
+      "name": "names-the-connection",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "search console",
+      "flags": "i"
+    }
+  ]
+}

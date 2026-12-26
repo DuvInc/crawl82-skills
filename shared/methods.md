@@ -41,6 +41,7 @@ Use the connection that works. The three reach the same workspace, at the same p
 | List findings | `list_issues` | `issues list` | `GET /sites/{site}/issues` |
 | URLs of one finding | `list_issue_urls` | `issues urls` | `GET /sites/{site}/issues/{code}/urls` |
 | Query crawled pages | `query_pages` | `pages query` | `POST /sites/{site}/pages/query` |
+| Query Search Console | `query_search_performance` | `search-performance` | `POST /sites/{site}/search-performance` |
 | Retrieve one crawled page | `get_page` | `pages get` | `GET /sites/{site}/page` |
 | List actions | `list_actions` | `actions list` | `GET /sites/{site}/actions` |
 | Set the status of actions | `set_action_status` | `actions update` | `PATCH /sites/{site}/actions` |
@@ -56,7 +57,7 @@ Use the connection that works. The three reach the same workspace, at the same p
 | Structured data plan | `get_schema_plan` | `sites schema-plan` | `GET /sites/{site}/schema-plan` |
 | Local link neighborhood | `get_link_neighborhood` | `pages links` | `GET /sites/{site}/page/links` |
 | List internal links and anchors | `list_links` | `links list` | `GET /sites/{site}/links` |
-| Read intelligence module | `get_module_report` | `modules get` | `GET /sites/{site}/modules/{module}` |
+| Read a topic | `get_topic_report` | `topics get` | `GET /sites/{site}/topics/{topic}` |
 | Read one saved tool run | `get_insight` | `insights get` | `GET /sites/{site}/insights/{insight}` |
 | Read the site identity card | `get_site_identity` | `sites identity` | `GET /sites/{site}/identity` |
 | Update the site identity card | `update_site_identity` | `sites identity-update` | `PATCH /sites/{site}/identity` |
