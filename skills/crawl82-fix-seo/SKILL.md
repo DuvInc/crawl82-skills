@@ -45,6 +45,10 @@ call, separated by commas.
 | A review of pages they name | `page-review` | Those pages, or their template |
 | To know whether it worked, or a deploy just happened | `ship-and-verify` | Every step |
 | The same question about many pages ("which posts name a price?") | `choosing-pages` | One `ask_pages` run, not one read a page |
+| Pages that say different things: a price, a limit, a promise | `choosing-pages` | One `ask_pages` run on every page, then both sentences read on the pages |
+| What the pages above theirs on Google say that theirs does not | `page-review` | `analyze_serp_gap` on the page, with the search as `query`: Search Console is not needed |
+| Links to add toward the pages that sell, or to one page | `grow-clicks` | `route_traffic_to_money_pages`, then `plan_page_links` on those pages: source, sentence, words to link |
+| Pages that compete for one search | `content-plan` | `detect_cannibalization`, then open the pages it names |
 | Which keyword a page should aim at, or a new title for it | `choosing-pages` | Read who ranks for each keyword, then `audit_keyword_angle` on the page |
 | What rose or fell on Google: a page, a search, a country, a device, since a date | none | `query_search_performance`, free, filtered in the call. The whole cause of a fall is the `traffic-drop` guide. |
 | One fact: a page, a keyword's searches, who ranks, a competitor | none | The one read or `data_*` tool that answers, then stop. Offer the next step in one line. |
@@ -70,7 +74,9 @@ from the tools: a review that stops at the brief misses them.
 ## 4. Work like someone who will have to fix it
 
 - **Read the pages, not only their measures.** Read every text under `read`, one against the others: two pages that
-  contradict each other are a finding no tool makes.
+  contradict each other are a finding.
+- **Look for the tool before you do a job by hand.** Comparing with competitors, placing links, finding pages that
+  compete or contradict each other: each has a tool that read every page. Your own work goes into checking its answer.
 - **Take the steps one by one, and keep notes.** After each tool, write its findings and their pages in a file
   before the next one. Compare the notes with the report before you send it. A step you skip is named, with why.
 - **Read results whole.** Go through every list a result holds, not only the first or the one you expected.
