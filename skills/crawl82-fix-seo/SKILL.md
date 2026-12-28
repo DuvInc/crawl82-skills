@@ -45,7 +45,7 @@ call, separated by commas.
 | A review of pages they name | `page-review` | Those pages, or their template |
 | To know whether it worked, or a deploy just happened | `ship-and-verify` | Every step |
 | The same question about many pages ("which posts name a price?") | `choosing-pages` | One `ask_pages` run, not one read a page |
-| Pages that say different things: a price, a limit, a promise | `choosing-pages` | One `ask_pages` run on every page, then both sentences read on the pages |
+| Pages that say different things: a price, a limit, a promise | `choosing-pages` | One `ask_pages` run on every page with `compare: true` and no question: it answers with the contradictions. Then both sentences read on the pages |
 | What the pages above theirs on Google say that theirs does not | `page-review` | `analyze_serp_gap` on the page, with the search as `query`: Search Console is not needed |
 | Links to add toward the pages that sell, or to one page | `grow-clicks` | `route_traffic_to_money_pages`, then `plan_page_links` on those pages: source, sentence, words to link |
 | Pages that compete for one search | `content-plan` | `detect_cannibalization`, then open the pages it names |

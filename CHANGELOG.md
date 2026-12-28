@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-28)
+
+- `crawl82-fix-seo`: pages that contradict each other are found by `ask_pages` with `compare: true`. It reads every page,
+  compares them and answers with the contradictions alone.
+
 ## 0.3.1 (2026-12-28)
 
 - `crawl82-fix-seo` says which tool answers four more requests: pages that contradict each other, what the pages ranked
