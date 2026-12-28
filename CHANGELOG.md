@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-28)
+
+- `crawl82-fix-seo` says which tool answers four more requests: pages that contradict each other, what the pages ranked
+  above yours say that yours does not, the exact links to add toward the pages that sell, pages that compete for one
+  search.
+
 ## 0.3.0 (2026-12-26)
 
 - `crawl82-fix-seo` reads Search Console live with `query_search_performance` (`crawl82 search-performance`): by page,
