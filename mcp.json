@@ -3,7 +3,20 @@
   "mcpServers": {
     "crawl82": {
       "type": "streamable-http",
-      "url": "https://api.crawl82.com/mcp"
+      "url": "https://mcp.crawl82.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.crawl82.com/authorize",
+            "tokenUrl": "https://mcp.crawl82.com/oauth/token",
+            "registrationUrl": "https://mcp.crawl82.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

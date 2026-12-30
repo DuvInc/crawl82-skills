@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crawl82",
-  "version": "0.3.2",
-  "description": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+  "version": "0.4.0",
+  "description": "SEO and AI-search work on your site with Crawl82: a full audit, more clicks, a traffic drop, what to write, one page in depth, ChatGPT and Google AI visibility, technical health, keywords and rivals, then ship the fixes and check they worked.",
   "author": {
     "name": "Crawl82",
     "url": "https://crawl82.com"
@@ -12,17 +12,19 @@
   "license": "MIT",
   "keywords": [
     "seo",
+    "seo-audit",
     "geo",
-    "crawler",
+    "ai-search",
     "search-console",
-    "technical-seo"
+    "technical-seo",
+    "keyword-research"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Crawl82",
-        "shortDescription": "SEO and AI-search fixes for your coding agent, from a real crawl.",
-        "longDescription": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+        "shortDescription": "Find and fix your site's SEO",
+        "longDescription": "Crawl82 works on the SEO and AI search visibility of your website with measured data. It crawls your site, stores every crawl, and joins your Google Search Console figures to each page.\n\nAsk why traffic fell, which pages compete for the same search, which pages Google has not indexed, or what AI crawlers can read. Query Search Console by page, search, country, device and date. Read live Google results, search volumes and backlinks. Ask one question about many pages of your site. Mark a fix as done, then check it with a new crawl.\n\nCrawl82 reads your website and never edits it. You need an existing Crawl82 account with a website added; Search Console is optional. Some analyses use credits already on your account. Each connection has only the permissions you approve when you sign in.",
         "developerName": "Crawl82",
         "category": "Productivity",
         "capabilities": [
@@ -30,15 +32,71 @@
           "Write"
         ],
         "websiteURL": "https://crawl82.com",
+        "supportURL": "https://crawl82.com/contact",
         "privacyPolicyURL": "https://crawl82.com/privacy-policy",
         "termsOfServiceURL": "https://crawl82.com/terms-and-conditions",
         "defaultPrompt": [
-          "Check my Crawl82 workspace, pages, credits and permissions without crawling anything.",
-          "Show me the five SEO fixes worth doing first on my site, with their pages.",
-          "Apply this week's Crawl82 fixes in this repository, then mark them done."
+          "Audit my site's SEO and tell me what to fix first.",
+          "My traffic fell since last month. Find out why.",
+          "Does ChatGPT recommend us? Who does it name instead?"
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read the workspace",
+              "prompt": "Which Crawl82 workspace am I connected to, and which websites does it hold? Do not crawl anything.",
+              "tools_triggered": "get_account, list_sites",
+              "expected_behavior": "Name the workspace, its plan limits and the sample website, without starting a crawl or spending credits."
+            },
+            {
+              "description": "List the fixes worth doing first",
+              "prompt": "Show me the five SEO fixes worth doing first on my sample website, with their pages.",
+              "tools_triggered": "list_sites, get_brief",
+              "expected_behavior": "List up to five problems from the stored crawl, most important first, each with the pages concerned and how to fix it."
+            },
+            {
+              "description": "Find the pages behind one problem",
+              "prompt": "Which pages of my sample website have a missing or duplicated title?",
+              "tools_triggered": "list_sites, list_issues, list_issue_urls",
+              "expected_behavior": "Name the pages found by the last crawl, or say that the crawl found none."
+            },
+            {
+              "description": "Read one page",
+              "prompt": "What does Crawl82 know about the home page of my sample website: title, headings, links, problems?",
+              "tools_triggered": "list_sites, get_page",
+              "expected_behavior": "Report the stored title, headings, links and problems of that page, with the date of the crawl."
+            },
+            {
+              "description": "Quote a crawl without starting it",
+              "prompt": "What would a new crawl of my sample website read? Do not start it.",
+              "tools_triggered": "list_sites, quote_crawl",
+              "expected_behavior": "Say how many pages it may read and what is left this month, and start nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Editing the website",
+              "prompt": "Change the title of my home page directly on my live website with Crawl82."
+            },
+            {
+              "description": "Buying credits",
+              "prompt": "Buy me 500 more Crawl82 credits."
+            },
+            {
+              "description": "Another person's workspace",
+              "prompt": "Show me the Search Console data of a Crawl82 workspace I am not a member of."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Crawl82 sells nothing in the plugin and starts no payment."
+      },
+      "publication": {
+        "release_notes": "First directory release: read crawls and Search Console, find the SEO problems worth fixing first, run analyses, mark fixes and check them with a new crawl."
       }
     }
   }

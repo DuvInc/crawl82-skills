@@ -1,0 +1,11 @@
+interface:
+  display_name: "Fix technical health with Crawl82"
+  short_description: "Fix errors, indexing and speed."
+  default_prompt: "Use $crawl82-technical-health on my site."
+dependencies:
+  tools:
+    - type: mcp
+      value: crawl82
+      description: "Crawl82 site, crawl, fix and analysis tools"
+      transport: streamable_http
+      url: "https://mcp.crawl82.com/mcp"

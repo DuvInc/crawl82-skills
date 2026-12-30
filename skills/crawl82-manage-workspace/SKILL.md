@@ -1,46 +1,21 @@
 ---
 name: crawl82-manage-workspace
-description: Identify the connected Crawl82 workspace, through its MCP tools or the `crawl82` command in the terminal, and check its plan, pages left this month, credit balance, expiring credit grants, usage and the permissions this connection holds, using read-only tools. Use for onboarding, "how many credits do I have", "can this connection crawl" and access problems. Not for crawling, reading a site or running recipes (use crawl82-fix-seo), and not for changing members, roles, billing or credentials, which happen in the Crawl82 app.
+description: "Check a Crawl82 workspace without changing anything: the plan, the pages left this month, the credit balance and the credits that expire, usage, and what this connection may do. Use for \"how many credits do I have\", \"can you crawl my site\", a first connection, or a call that is refused. Not to work on a website's SEO (crawl82-full-audit), and not to change members, billing or keys, which happens in the Crawl82 app."
 license: MIT
-compatibility: Crawl82 CLI, authenticated MCP or REST client. Members, roles, invitations, billing and credential administration require the Crawl82 web app.
 ---
 
-# Check your Crawl82 workspace
+# Check the workspace
 
-Use [connection guidance](references/connection.md), [method selection](references/methods.md)
-and [workspace operations](references/workspace.md). Everything here reads and
-changes nothing, so it never spends credits.
+> Crawl82 reads the site and never edits it. Its tools are in this session (call `get_account` first), or in the terminal: run `crawl82 account`, the [commands](references/commands.md) match the tools. One of the two is enough. Neither answers: [connection](references/connection.md).
+> Reads, quotes and dry runs are free. Once the person asked for the job, a run of 20 credits or less needs no confirmation; say at the end what you spent. Above, the dry run answers `confirm_required` (`requires_confirmation` for a `data_` tool): ask, and wait for the yes. A budget the person gives always wins. How to check, spend and report: [working](references/working.md).
 
-1. Identify the outcome: connect, verify identity, check credits, inspect
-   usage, or diagnose why something is refused. Onboarding a connection is
-   distinct from creating a workspace. Do not crawl or run a recipe as a
-   connectivity test, and never create credentials silently.
-2. Reuse the user's configured connection: the MCP tools of this session, or
-   `crawl82 account` in the terminal. A missing MCP tool alone proves nothing.
-   If both are missing, give the user https://crawl82.com/agent.md and stop. Do not ask for a token in chat, and do not
-   start an interactive login unless the request covers setup.
-3. Call get_account on the intended connection before anything else. Report
-   the workspace name and slug, the plan, the balance and the entitlements.
-   Check it is the workspace the user means. On a mismatch, say so; do not
-   switch profile or workspace yourself.
-4. Work out what this connection can actually do. The scopes it holds decide
-   that, not the plan: account:read, usage:read and sites:read are reads,
-   sites:write changes site settings and fix statuses, crawls:create and
-   recipes:run spend pages and credits. Say which are missing
-   for the user's goal. The member's role can narrow them further; ask a
-   workspace administrator to resolve a ceiling.
-5. For credits call get_credit_balance and read the whole response: the
-   balance, the monthly allowance, and each grant with its remaining amount and
-   expires_at. The balance is what can be spent now. A grant that expires soon
-   is a separate fact, and next_refill_estimated_at is an estimate, never a
-   promise. A null allowance means the plan states none. Recheck before
-   spending: another run may have reserved credits since.
-6. For usage call get_usage with an explicit from and to and a granularity that
-   fits the question. Report the totals and the period. Omitted dates mean the
-   last 30 days. Do not invent a per-member breakdown from aggregate totals.
-7. For members, roles, invitations, API keys, subscription changes or buying
-   credits, send the user to the Crawl82 app and a workspace administrator. These
-   are not API or MCP write operations. Do not invent a call for them or
-   promise a completed purchase.
-8. Close with readiness and the one remaining action, if any. Report errors by
-   code and request id, never with secrets or page content.
+Everything here is a read: it changes nothing and spends nothing. Do not crawl or run an analysis to test a connection.
+
+1. `get_account`: say the workspace's name, its plan, the balance and the limits. Check it is the one the person means. When it is not, say so; do not change workspace yourself.
+2. What this connection may do is in `credential.scopes`, not in the plan. Name the permission missing for what the person wants, from the table in [connection](references/connection.md).
+3. Credits: `get_credit_balance`, read whole. `balance` can be spent now. Each grant has its `remaining` and its `expires_at`; the oldest is spent first, so one that expires soon is a reason to use credits, not a second balance. `next_refill_estimated_at` is an estimate, never a promise. `monthly_allowance: null` means the plan states none.
+4. Usage: `get_usage` with `from`, `to` and `granularity`; without dates, the last 30 days. Give the total and the period. It holds no figure per member: do not invent one. An empty `points` list with a total is normal on a short range.
+5. Pages crawled are not credits: `quote_crawl` on a site gives the pages left this month.
+6. Members, roles, invitations, API keys, the plan and buying credits are changed in the Crawl82 app by an administrator. Say so, and give the link.
+
+End with what is ready, and the one thing left to do, if any. Report an error by its code and request id, never with a secret.

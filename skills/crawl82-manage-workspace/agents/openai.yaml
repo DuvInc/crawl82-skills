@@ -1,11 +1,11 @@
 interface:
-  display_name: "Manage your Crawl82 workspace"
-  short_description: "Check workspace, credits, usage and permissions."
-  default_prompt: "Use $crawl82-manage-workspace for this Crawl82 workflow."
+  display_name: "Check the workspace with Crawl82"
+  short_description: "Check credits, plan and permissions."
+  default_prompt: "Use $crawl82-manage-workspace on my site."
 dependencies:
   tools:
     - type: mcp
       value: crawl82
-      description: "Crawl82 site, crawl, fix and recipe tools"
+      description: "Crawl82 site, crawl, fix and analysis tools"
       transport: streamable_http
-      url: "https://api.crawl82.com/mcp"
+      url: "https://mcp.crawl82.com/mcp"

@@ -1,102 +1,66 @@
-# Crawl82 skills
+# SEO skills by Crawl82
 
-Work with your own Crawl82 workspace from a compatible assistant or coding agent.
-These skills teach the workflow around Crawl82's existing API, MCP server and CLI.
-The work runs in Crawl82; installing a skill does not connect an account or grant
-file access.
+11 skills that teach your AI agent to do SEO and AI-search work the way a senior SEO would: which data to read first, which pages matter, when to stop and ask, and how to prove a fix worked. They run on your own [Crawl82](https://crawl82.com) workspace: your crawl, your Search Console, live Google results, backlinks and AI answers.
 
-## Skills
-
-| Skill | Outcome |
+| Skill | Use it to |
 | --- | --- |
-| `crawl82-manage-workspace` | Identify the workspace; check plan, credits, expiring grants, usage and the permissions this connection holds. Read-only. |
-| `crawl82-fix-seo` | Any SEO or AI-search job on a site: an audit, more clicks, a traffic drop, what to write, AI answers, one question over hundreds of pages, one keyword. Finds the pages, checks them, ships the fixes in your code and verifies them. Asks before a run over 20 credits. |
+| [`crawl82-ai-visibility`](skills/crawl82-ai-visibility/SKILL.md) | Get named by ChatGPT and Google AI |
+| [`crawl82-ask-pages`](skills/crawl82-ask-pages/SKILL.md) | Ask one question to hundreds of pages |
+| [`crawl82-content-plan`](skills/crawl82-content-plan/SKILL.md) | Plan what to write, merge or remove |
+| [`crawl82-full-audit`](skills/crawl82-full-audit/SKILL.md) | Audit a site and rank what to fix |
+| [`crawl82-grow-clicks`](skills/crawl82-grow-clicks/SKILL.md) | Get more clicks from Google |
+| [`crawl82-manage-workspace`](skills/crawl82-manage-workspace/SKILL.md) | Check credits, plan and permissions |
+| [`crawl82-page-review`](skills/crawl82-page-review/SKILL.md) | Check one page in depth |
+| [`crawl82-search-data`](skills/crawl82-search-data/SKILL.md) | Look up keywords, rivals and clicks |
+| [`crawl82-ship-and-verify`](skills/crawl82-ship-and-verify/SKILL.md) | Ship fixes and check they worked |
+| [`crawl82-technical-health`](skills/crawl82-technical-health/SKILL.md) | Fix errors, indexing and speed |
+| [`crawl82-traffic-drop`](skills/crawl82-traffic-drop/SKILL.md) | Find why traffic fell |
+
+Each skill is a Markdown file. Your agent opens the one that fits what you ask; you do not have to name it.
 
 ## Install
 
-Start with the [agent setup instructions](agent-setup/README.md). They adapt to
-the actual client, reuse existing connections and verify the account without
-spending credits. OAuth consent stays with the user. The setup prompt is
-published at https://crawl82.com/docs/agent-setup/prompt.md.
-
-Install a selected skill in a compatible coding agent:
-
-```sh
-npx skills add https://github.com/DuvInc/crawl82-skills/tree/v0.2.1 --skill crawl82-manage-workspace --agent codex
-```
-
-For Claude Code, clone the release and add its local marketplace:
-
-```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/DuvInc/crawl82-skills.git
-```
+**Claude Code**, skills and connection together:
 
 ```text
-/plugin marketplace add ./crawl82-skills
+/plugin marketplace add DuvInc/crawl82-skills
 /plugin install crawl82@crawl82-skills
 ```
 
-You can also download individual skill ZIPs or the Claude and OpenAI plugin
-ZIPs from Releases. Only call a surface supported after checking
-[COMPATIBILITY.md](COMPATIBILITY.md). Source installation and plugin
-installation are alternatives; installing both shows the same workflow twice.
-
-## Connect your own workspace
-
-The remote MCP endpoint is `https://api.crawl82.com/mcp`. Use the host's
-OAuth connection flow. Tool names can be prefixed by the host; keep their base
-names unchanged. An individual skill installation may need a separate MCP setup.
-
-For a terminal workflow, install the CLI and sign in on your machine:
+**Codex, Cursor and other coding agents**:
 
 ```sh
-npm install --global @crawl82/cli@0.15.0
-crawl82 auth login --scope account:read,usage:read,sites:read
-crawl82 account --json
+npx skills add DuvInc/crawl82-skills
 ```
 
-Add `sites:write` to let an agent mark fixes, and `crawls:create` and
-`recipes:run` only if you want it to crawl and run paid recipes. Workspace administrators can cap what members delegate. Do not paste
-an API key into a conversation or copy someone else's workspace credential.
+**Claude on the web, ChatGPT and any app that takes an MCP server**: add `https://mcp.crawl82.com/mcp`. Apps that read skills from a server get these ones with it.
 
-## Example requests
+Not sure which? Tell your agent: "Set up Crawl82 for me by following https://crawl82.com/agent.md".
 
-- "Check my Crawl82 workspace, credits, expiring grants and permissions without running anything."
+## Connect your workspace
+
+A skill carries a method, not data. The work runs in Crawl82, through one of two ways in:
+
+- the MCP server above, with your app's sign-in;
+- the command line: `npm install --global @crawl82/cli`, then `crawl82 auth login`. The skills need version 0.18.0 or later.
+
+You choose what your agent may do when you sign in, and you can take it back in the app. Never paste a key into a conversation.
+
+## What it costs
+
+The skills are free, under the MIT license. Crawl82 needs a [plan](https://crawl82.com/pricing). Reads, quotes and dry runs are free. Once you asked for a job, a run of 20 credits or less goes ahead and your agent says what it spent. Above 20 it asks first, and again before going past 100 in one request.
+
+## Try
+
+- "Improve my site's SEO."
 - "My traffic fell since last month. Find out why."
+- "Which pages should I improve to get more clicks?"
+- "Does ChatGPT recommend us? Who does it name instead?"
 - "Which of my blog posts name a competitor, and which one?"
-- "Show me the five SEO fixes worth doing first on my site, with their pages."
-- "Apply this week's Crawl82 fixes in this repository, then mark them done."
-- "Recrawl my site if it stays within this month's pages, then tell me what changed."
+- "Apply this week's fixes in this repository, then check they worked."
 
-Reading, a crawl quote and a recipe dry run spend nothing. A crawl reads from
-the plan's pages of the month, then credits; a paid recipe spends credits. A
-skill respects an existing authorization that covers the cost, and asks when a
-choice would change cost or scope.
+## This repository is generated
 
-## Development and releases
+Version 0.4.0. The skills are written beside Crawl82's own code, where a test fails when one names a tool that does not exist, then published here. The MCP server and the command line serve the same texts. Found something wrong or missing? Open an issue: a pull request would be overwritten by the next release.
 
-These commands need a source checkout. ZIPs are installation packages.
-
-```sh
-npm ci
-npm run check
-claude plugin validate . --strict
-```
-
-`npm run check` generates, validates, tests and builds, and runs offline once
-dependencies are installed. Builds create deterministic plugin and skill ZIPs,
-a static skills catalog with file digests and SHA256SUMS in `dist/`. Packages
-contain no credentials, hooks or automatic approval grants.
-
-See [VALIDATION.md](VALIDATION.md), [CONTRIBUTING.md](CONTRIBUTING.md),
-[SECURITY.md](SECURITY.md) and [packaging/SUBMISSION.md](packaging/SUBMISSION.md).
-
-## Documentation and support
-
-[Documentation](https://crawl82.com/docs),
-[contact](https://crawl82.com/contact),
-[privacy](https://crawl82.com/privacy-policy),
-[terms](https://crawl82.com/terms-and-conditions).
-
-The MIT license covers these instructions and helper code. Use of the hosted
-Crawl82 service follows its terms and account permissions.
+[Documentation](https://crawl82.com/docs) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contact](https://crawl82.com/contact) · [Privacy](https://crawl82.com/privacy-policy) · [Terms](https://crawl82.com/terms-and-conditions)

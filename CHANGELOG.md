@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (2026-12-30)
+
+- One skill per job, eleven in all, instead of one large skill that opened guides. Your agent picks the right one from
+  what you ask. In our lab the same agent reported 81% of the planted problems, against 52% with 0.3.2 (15 sessions each).
+- `crawl82-fix-seo` is gone: `crawl82-full-audit` and nine others do its work. Reinstall with
+  `npx skills add DuvInc/crawl82-skills`, or update the plugin.
+- New: `crawl82-ask-pages` (one question to hundreds of pages, pages that contradict each other) and
+  `crawl82-search-data` (keywords, rivals, backlinks, Search Console numbers).
+- Nothing is loaded at run time any more: every instruction is a file of the package.
+- One MCP address, `https://mcp.crawl82.com/mcp`.
+
 ## 0.3.2 (2026-12-28)
 
 - `crawl82-fix-seo`: pages that contradict each other are found by `ask_pages` with `compare: true`. It reads every page,

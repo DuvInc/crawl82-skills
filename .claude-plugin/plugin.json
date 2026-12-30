@@ -1,7 +1,7 @@
 {
   "name": "crawl82",
-  "version": "0.3.2",
-  "description": "Crawl your site with Crawl82, get the SEO and AI-search fixes worth doing first with their exact pages, ship them from your coding agent and verify them, and check your workspace, pages, credits and permissions.",
+  "version": "0.4.0",
+  "description": "SEO and AI-search work on your site with Crawl82: a full audit, more clicks, a traffic drop, what to write, one page in depth, ChatGPT and Google AI visibility, technical health, keywords and rivals, then ship the fixes and check they worked.",
   "author": {
     "name": "Crawl82",
     "url": "https://crawl82.com"
@@ -11,11 +11,14 @@
   "license": "MIT",
   "keywords": [
     "seo",
+    "seo-audit",
     "geo",
-    "crawler",
+    "ai-search",
     "search-console",
-    "technical-seo"
+    "technical-seo",
+    "keyword-research"
   ],
   "displayName": "Crawl82",
+  "privacyPolicyUrl": "https://crawl82.com/privacy-policy",
   "mcpServers": "./.mcp.json"
 }

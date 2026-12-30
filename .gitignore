@@ -1,6 +1,5 @@
 node_modules/
 dist/
-evals/results/
 .env
 .env.*
 .DS_Store
